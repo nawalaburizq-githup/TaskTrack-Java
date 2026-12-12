@@ -174,3 +174,70 @@ http://localhost:8080/health
 The screenshots of Docker build, container execution, application testing, and GitHub commits are available in:
 
 `docs/screenshots/`
+## 11. Deploy on VPS | نشر المشروع على سيرفر VPS
+
+**VPS Provider:** Killercoda, Ubuntu 24.04 Playground.
+
+استخدمت Killercoda كسيرفر VPS لأنه مجاني وما بيطلب بطاقة بنكية، والدخول عليه بيكون من خلال Terminal بالمتصفح مع صلاحيات Root.
+
+**Step 1: Check Git and Docker**
+
+`git --version`
+
+`docker --version`
+
+`docker-compose --version`
+
+`docker run --rm hello-world`
+
+أول إشي تأكدت إن Git وDocker موجودين على السيرفر، وجربت Docker بأمر hello-world.
+
+If Git and Docker are not installed:
+
+`sudo apt update`
+
+`sudo apt install -y git`
+
+`curl -fsSL https://get.docker.com | sudo sh`
+
+إذا ما كانوا موجودين، بنثبتهم بهدول الأوامر.
+
+**Step 2: Clone the Repository**
+
+`git clone https://github.com/nawalaburizq-githup/TaskTrack-Java.git`
+
+`cd TaskTrack-Java`
+
+بعدها عملت Clone للمشروع من GitHub ودخلت على مجلده.
+
+**Step 3: Build and Run the Container**
+
+`docker-compose up -d --build`
+
+بنيت المشروع وشغلته بأمر واحد عن طريق Docker Compose.
+
+**Step 4: Check the Container**
+
+`docker ps`
+
+تأكدت إن الـContainer شغّال وحالته healthy.
+
+**Step 5: Test the Application**
+
+`curl -i http://localhost:8080`
+
+فحصت التطبيق من داخل السيرفر، ورجعلي 200 OK.
+
+**Step 6: Open the Application in the Browser**
+
+From the Traffic / Ports menu in Killercoda, open port 8080 to get a public URL.
+
+من قائمة Traffic / Ports فتحت البورت 8080، وأخذت رابط عام وصلت من خلاله للتطبيق من المتصفح.
+
+## 12. Production URL | رابط المشروع
+
+https://429cfbd2162bc02e-1-8080.spca.r.killercoda.com
+
+The Killercoda session lasts about one hour, so this URL is temporary.
+
+الجلسة على Killercoda مدتها تقريباً ساعة، فالرابط مؤقت وبينتهي بانتهاء الجلسة.
