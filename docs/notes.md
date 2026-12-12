@@ -53,3 +53,47 @@ I learned that it is important to work in the correct Git repository and use cle
 This assignment helped me understand how to run a Java application using Docker and how to manage my project using Git and GitHub.
 
 من خلال هاد الواجب، فهمت بشكل عملي كيف أحوّل مشروع Java إلى Docker Image وأشغّله داخل Container، وكيف أستخدم Git وGitHub لحفظ المشروع وتنظيم التعديلات عليه.
+
+## 3. VPS Deployment | تجربتي مع نشر المشروع على VPS
+
+**Problem:**
+
+Most VPS providers needed a credit card. AWS asked for a card and more setup, and in Oracle Cloud the card country had to match the account country, so I could not finish the verification.
+
+أول مشكلة واجهتني كانت باختيار مزود VPS. AWS بيطلب بطاقة بنكية وإعدادات أكثر، وOracle Cloud ما قدرت أكمل التحقق فيه لأنه لازم يكون بلد البطاقة نفس البلد المحدد بالحساب.
+
+**Solution:**
+
+I used Killercoda because it is free, does not need a card, and gives root access from the browser. Git and Docker were already installed.
+
+استخدمت Killercoda لأنه مجاني وما بيحتاج بطاقة، وبيعطي صلاحيات Root من المتصفح، وكان فيه Git وDocker جاهزين.
+
+**Problem:**
+
+Killercoda does not give a normal public IP, so I could not open the application using IP:8080.
+
+ما في IP عام بـ Killercoda، فما قدرت أفتح التطبيق مباشرة عن طريق IP:8080.
+
+**Solution:**
+
+I tested the application inside the server with curl and got 200 OK. Then I opened port 8080 from Traffic / Ports and got a public URL.
+
+فحصت التطبيق من داخل السيرفر بأمر curl ورجعلي 200 OK، وبعدها فتحت البورت 8080 من Traffic / Ports وأخذت رابط عام.
+
+**Problem:**
+
+The session lasts about one hour, then the server and the URL are deleted.
+
+الجلسة مدتها تقريباً ساعة، وبعدها السيرفر والرابط بيروحوا.
+
+**Solution:**
+
+I wrote the deployment steps in README.md, so I can run the project again quickly in a new session.
+
+كتبت خطوات النشر بالـ README، وهيك بقدر أرجع أشغّل المشروع بسرعة بجلسة جديدة.
+
+**What I Learned:**
+
+I learned the difference between normal hosting and a VPS. With a VPS I have root access and can install and control everything from the terminal. Docker made the deployment easy because the project worked on the server the same way it worked on my computer.
+
+تعلمت الفرق بين الاستضافة العادية والـ VPS. بالـ VPS عندي صلاحيات كاملة وبقدر أثبت وأتحكم بكل شي من التيرمنال. وDocker سهّل النشر لأن المشروع اشتغل على السيرفر بنفس الطريقة اللي اشتغل فيها على جهازي.
